@@ -1,59 +1,151 @@
-# Automated Reporting Workbook
+# 📊 Automated Reporting Workbook
 
-A Streamlit application that accepts a user's CSV or Excel file, lets the user map their column names, validates and cleans the data, displays sales KPIs and charts, and creates a downloadable Excel workbook.
+A Streamlit-based data reporting application that allows users to upload CSV or Excel files, map their columns, clean and validate data, analyze sales performance, visualize insights, and download a formatted Excel report.
 
-## Requirements
+## ✨ Features
+
+- **File Upload:** Supports CSV, XLSX, and XLS files.
+- **Data Preview:** Preview uploaded datasets before processing.
+- **Column Mapping:** Map Date, Sales, Profit, Region, and Category columns.
+- **Data Cleaning:** Handle missing values, invalid dates, invalid sales values, and duplicate records.
+- **Sales Analytics:** Calculate total sales, total profit, valid records, and average sales.
+- **Interactive Visualizations:** Generate sales trends, regional sales charts, and category-wise sales charts.
+- **Excel Export:** Download a workbook containing cleaned data and summary reports.
+
+## 🛠️ Technologies Used
+
+- Python
+- Streamlit
+- Pandas
+- Plotly
+- OpenPyXL
+
+## 📋 Requirements
+
 - Python 3.9 or newer
-- Internet connection for the first-time package installation
+- Internet connection for initial dependency installation
 
-## Run locally
+## 🚀 Run Locally
 
-1. Download or clone this repository.
-2. Open a terminal in the project folder.
-3. (Recommended) Create and activate a virtual environment:
+### 1. Download the repository
 
-   **Windows PowerShell**
-   ```powershell
-   py -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
+Clone the repository:
 
-   **Windows Git Bash**
-   ```bash
-   python -m venv .venv
-   source .venv/Scripts/activate
-   ```
+```bash
+git clone https://github.com/MMeghana8/Automated-Reporting-Workbook-.git
+```
 
-   **macOS / Linux**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+Navigate into the project directory:
 
-4. Install dependencies:
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-5. Start the application:
-   ```bash
-   python -m streamlit run app.py
-   ```
-6. Open the local URL shown in the terminal (usually http://localhost:8501).
-7. Upload your own `.csv`, `.xlsx`, or `.xls` file.
-8. Map the Date and Sales columns (required). Map Profit, Region, and Category when those fields exist.
-9. Click **Generate report** and download the Excel workbook.
+```bash
+cd Automated-Reporting-Workbook-
+```
 
-## Data handling
-- Date and Sales are required for the current report.
-- Profit, Region, and Category are optional.
-- Rows with invalid/missing Date or Sales values are excluded.
-- Missing Profit values are set to 0 when a Profit column is mapped.
+Alternatively, download the repository as a ZIP file and extract it.
+
+### 2. Create a virtual environment
+
+**Windows (PowerShell):**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**Windows (Git Bash):**
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+**macOS / Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+### 5. Open the application
+
+Open the local URL displayed in your terminal:
+
+http://localhost:8501
+
+## 📂 Project Structure
+
+```text
+Automated-Reporting-Workbook/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+└── data/
+    └── sample_sales.csv
+```
+
+## 📊 How to Use
+
+1. Upload your CSV or Excel file.
+2. Preview the uploaded dataset.
+3. Select the appropriate columns for Date and Sales.
+4. Optionally map Profit, Region, and Category.
+5. Click **Generate report**.
+6. Review the cleaned dataset and calculated KPIs.
+7. Explore the interactive charts.
+8. Download the generated Excel workbook.
+
+## 🧹 Data Cleaning and Validation
+
+- Date and Sales columns are required.
+- Profit, Region, and Category columns are optional.
+- Rows with missing or invalid dates and sales values are removed.
+- Missing Profit values are replaced with `0` when a Profit column is mapped.
 - Missing Region and Category values are labeled `Unknown`.
-- Exact duplicate rows in the mapped reporting data are removed.
-- The original uploaded file is not changed.
+- Duplicate rows in the mapped reporting dataset are removed.
+- The original uploaded file remains unchanged.
 
-## Supported inputs
-- CSV (`.csv`)
-- Excel (`.xlsx`, `.xls`)
+## 📁 Supported File Formats
 
-The app processes the uploaded file in the current Streamlit session. It does not automatically upload data to a public server or save the user's original file.
+| File format | Extension |
+|---|---|
+| CSV | `.csv` |
+| Excel Workbook | `.xlsx` |
+| Excel (Legacy) | `.xls` |
+
+## 📥 Excel Report Output
+
+The generated Excel workbook contains four worksheets:
+
+1. **Cleaned Data** – Validated and cleaned reporting data.
+2. **Summary** – Sales KPIs and data-cleaning statistics.
+3. **Region Summary** – Sales grouped by region.
+4. **Category Summary** – Sales grouped by category.
+
+## 🔒 Data Handling
+
+Files are processed within the current Streamlit application session. The application does not modify the original uploaded file or automatically save the uploaded dataset to a public repository.
+
+## 🌐 Live Application
+
+[Open Automated Reporting Workbook](https://mg5pnkacm4sxaappjayonfw.streamlit.app/)
+
+## 👩‍💻 Author
+
+**M. Meghana**
+
+[GitHub](https://github.com/MMeghana8) | [LinkedIn](https://www.linkedin.com/in/m-meghana-9a0b68333/)
